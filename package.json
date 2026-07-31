@@ -1,0 +1,37 @@
+{
+  "name": "opencode-sounds",
+  "version": "1.0.0",
+  "description": "Subtle, Apple-flavored sound notifications for opencode: success, error, and when the assistant asks you a question.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "sounds",
+    "src"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "plugin",
+    "sound",
+    "sounds",
+    "notification",
+    "audio",
+    "tui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/drkai-lab/opencode-sounds.git"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --external:node:* --outfile=dist/index.js",
+    "gen:sounds": "python3 scripts/generate-sounds.py"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  }
+}
